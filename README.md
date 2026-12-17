@@ -11,9 +11,9 @@
 
   <p><a href="https://huberman-constellation-els.bitstack-8632.chatgpt.site/"><strong>Explore the live constellation →</strong></a></p>
 
-  <a href="https://huberman-constellation-els.bitstack-8632.chatgpt.site/"><img src="assets/synapse-demo.gif" alt="Synapse demo: explore the constellation, follow mitochondria to VO₂ max and Zone 2, save a practice, and highlight longevity concepts" width="800" /></a>
+  <a href="https://huberman-constellation-els.bitstack-8632.chatgpt.site/"><img src="assets/synapse-demo.gif" alt="Synapse demo following mitochondria to VO₂ max and Zone 2 cardio, then saving the practice" width="800" /></a>
 
-  <p><a href="assets/synapse-demo.mp4">Watch the 14-second walkthrough (MP4)</a></p>
+  <p><a href="assets/synapse-demo.mp4">Watch the 15-second walkthrough (MP4)</a></p>
 </div>
 
 ## The idea behind Synapse
