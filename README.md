@@ -103,6 +103,10 @@ Open [localhost:8000](http://localhost:8000).
 
 Run `node tests/check.cjs` with Node.js 20+ to check catalog links, bilingual cards and map connections. The live site is hosted on [GitHub Pages](https://eleonore12.github.io/synapse/). Browser-local collections stay on the domain where they were created.
 
+## License and reuse
+
+The code is available under the [MIT License](LICENSE). All rights are reserved for the original editorial content, Synapse branding, artwork and demo media. See [Rights and reuse](RIGHTS.md) for how this applies to files that combine code and content.
+
 ## Credits and corrections
 
 Created by [Eleonore12](https://github.com/Eleonore12) with AI assistance. The star field and constellation illustrations were generated procedurally for Synapse. The demo uses edited captures of the interface. Podcast names and linked material belong to their respective owners.
