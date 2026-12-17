@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#030816">
+<title>Synapse</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="design.css">
+</head>
+<body>
+<img id="sky" src="sky.webp" alt="" fetchpriority="high">
+<main id="map" aria-label="Interactive knowledge constellation from five podcasts" tabindex="-1">
+ <div id="view"><div id="plane"></div></div>
+</main>
+<header>
+ <button class="brand" data-do="home" aria-label="Synapse, overview"><img src="icon.svg" width="40" height="40" alt=""><b>Synapse</b></button>
+ <button id="shows" class="glass" data-do="shows" aria-label="Podcasts">5 podcasts</button>
+ <nav><button data-do="goals" id="aim"></button><button data-do="search" class="search glass" aria-label="Search ideas"><i data-i="search"></i><span>Search ideas</span><kbd>⌘ K</kbd></button>
+ <button data-do="saved" class="saved" aria-label="Favorites"><i data-i="mark"></i><span>Favorites</span><em id="num"></em></button>
+ <button data-do="info" class="info" aria-label="Guide and sources" title="Guide and sources"><i data-i="info"></i></button><button data-do="lang" id="lang"></button></nav>
+</header>
+<footer>
+ <button data-do="episodes" class="directory" aria-label="Explore 490 episodes and all ideas"><i data-i="waves"></i><span>490 episodes</span><small></small></button>
+ <button class="tour glass" data-do="tour"><i data-i="play"></i>Guided tour</button>
+ <div class="zoom glass"><button data-do="out" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button><button data-do="in" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button><span></span><button data-do="reset" title="Reset view" aria-label="Reset view"><i data-i="fit"></i></button></div>
+</footer>
+<aside id="panel" aria-label="Details" hidden></aside>
+<div id="shade" hidden><section role="dialog" aria-modal="true" id="modal" aria-label="Explore the constellation"></section></div>
+<div id="note" role="status"></div>
+<script src="episodes.js"></script><script src="ideas.js"></script><script src="sky.js"></script><script src="network.js"></script><script src="english.js"></script><script src="catalog.js"></script><script src="main.js"></script>
+</body></html>

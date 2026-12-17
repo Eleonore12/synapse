@@ -6,6 +6,8 @@ Explore how ideas from five science and health podcasts connect across exercise,
 
 ## Explore
 
+English is the default language; French is available from the language switch.
+
 The map brings together 255 concept nodes and 490 episode/resource entries in a bilingual French/English interface. Explore connections, search technical terms, highlight concepts for a personal goal, open detailed concept cards, and save favorite concepts or practices locally in your browser.
 
 ## Podcast sources
@@ -38,7 +40,3 @@ Open http://localhost:8000.
 ## Deployment
 
 The static site is compatible with GitHub Pages. In **Settings → Pages**, choose **Deploy from a branch**, then **main / (root)**. All assets use relative paths. Favorites, practices and preferences stay in your browser's local storage; they do not automatically migrate from another domain.
-
----
-
-**FR** — Synapse est une carte interactive des connaissances issues de cinq podcasts. Explorez les mécanismes, les pratiques et leurs liens, en français ou en anglais. Le projet est indépendant et à vocation éducative.
