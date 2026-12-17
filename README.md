@@ -9,9 +9,9 @@
 
   <p><strong>5 podcasts</strong> &nbsp; · &nbsp; <strong>490 episode and resource entries</strong> &nbsp; · &nbsp; <strong>255 interconnected concepts</strong></p>
 
-  <p><a href="https://huberman-constellation-els.bitstack-8632.chatgpt.site/"><strong>Explore the live constellation →</strong></a></p>
+  <p><a href="https://eleonore12.github.io/synapse/"><strong>Explore the live constellation →</strong></a></p>
 
-  <a href="https://huberman-constellation-els.bitstack-8632.chatgpt.site/"><img src="assets/synapse-demo.gif" alt="Synapse demo following mitochondria to VO₂ max and Zone 2 cardio, then saving the practice" width="800" /></a>
+  <a href="https://eleonore12.github.io/synapse/"><img src="assets/synapse-demo.gif" alt="Synapse demo following mitochondria to VO₂ max and Zone 2 cardio, then saving the practice" width="800" /></a>
 
   <p><a href="assets/synapse-demo.mp4">Watch the 15-second walkthrough (MP4)</a></p>
 </div>
@@ -36,7 +36,7 @@ Podcast knowledge lives in linear episodes. Human understanding is associative. 
 
 ### Follow a thread, not a playlist
 
-**Mitochondria → VO₂ max → Zone 2 cardio → Longevity**
+[Mitochondria](https://eleonore12.github.io/synapse/#mito) → [VO₂ max](https://eleonore12.github.io/synapse/#vo2) → [Zone 2 cardio](https://eleonore12.github.io/synapse/#zone) → [Longevity](https://eleonore12.github.io/synapse/#life)
 
 Start with cellular energy. Follow the relationship to aerobic capacity, then explore how endurance training relates to it. Each step opens a new constellation of nearby concepts, with context, related podcast perspectives and links back to the source material.
 
@@ -75,6 +75,8 @@ Available in English and French. No account is required; your preferences and co
 
 ## Methodology & transparency
 
+The catalog contains 327 Huberman Lab entries, 12 FoundMyFitness entries, 47 from The Peter Attia Drive, 53 from The Dr. Hyman Show and 51 from Two Percent. Coverage varies by show. Counts refer to entries, including supplemental resources, and do not measure scientific consensus.
+
 Synapse is an independent, AI-assisted editorial synthesis. Its catalog combines selected episode and resource entries, including some material from 2024–2026. It is not an exhaustive or independently verified popularity ranking, and inclusion does not imply endorsement. Connections are curated conceptual relationships, not necessarily causal or quantitatively validated relationships.
 
 Evidence quality varies, especially for emerging biohacking interventions. Use the original episodes and underlying research to evaluate claims; timestamps and summaries should be treated as navigation aids rather than authoritative transcripts. This tool is educational and is not medical advice. Synapse is not affiliated with or endorsed by the podcasts or their hosts.
@@ -99,7 +101,13 @@ Open [localhost:8000](http://localhost:8000).
 | `*.webp`, `icon.svg`, `sky.js` | Constellation artwork |
 | `assets/` | Product walkthrough |
 
-The application is ready for GitHub Pages (deploy the `main` branch from `/ (root)`). Browser-local collections do not automatically transfer between domains.
+Run `node tests/check.cjs` with Node.js 20+ to check catalog links, bilingual cards and map connections. The live site is hosted on [GitHub Pages](https://eleonore12.github.io/synapse/). Browser-local collections stay on the domain where they were created.
+
+## Credits and corrections
+
+Created by [Eleonore12](https://github.com/Eleonore12) with AI assistance. The star field and constellation illustrations were generated procedurally for Synapse. The demo uses edited captures of the interface. Podcast names and linked material belong to their respective owners.
+
+[Suggest a correction or a missing connection](CONTRIBUTING.md).
 
 ---
 
