@@ -32,6 +32,31 @@ vm.runInContext(`
 assert.equal(ideas.length, new Set(ideas.map(t => t.id)).size)
 for (const en of [true, false]) {
   translate(en)
+  const collection = shows.kayla.keys.map(k => episodes[k])
+  assert.equal(collection.length, 43)
+  assert.equal(new Set(collection.map(ep => ep.url.split('?i=')[1])).size, 43)
+  assert.equal(collection.filter(ep => ep.date === '2026-01-01').length, 2)
+  assert.equal(collection[0].date, '2026-12-17')
+  activeShow = showFilter = 'kayla'
+  mode = 'episodes'
+  tab = tr('Épisodes', 'Episodes')
+  updateShows()
+  results()
+  const directoryHTML = $('#results').innerHTML
+  let last = -1
+  for (const ep of collection) {
+    const k = String(ep.rank)
+    const offset = directoryHTML.indexOf('data-key="' + k + '"')
+    assert.ok(offset > last, k)
+    last = offset
+    assert.ok(ep.date.startsWith('2026-') && ep.idea && ep.url.includes('id1591130227?i='))
+    assert.ok(index.get(k).includes('kayla'))
+    assert.ok(ep.tags.every(id => targeted.has(id) && lookup[id].order.includes(k)))
+    current = k
+    renderPanel()
+    assert.ok(panel.innerHTML.includes(ep.url) && !panel.innerHTML.includes('undefined'))
+  }
+  activeShow = showFilter = mode = ''
   const titles = new Set()
   for (const t of ideas) {
     assert.ok(t.title && t.desc, t.id)

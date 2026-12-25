@@ -7,7 +7,7 @@
   <p>Explore the science of human performance, health and longevity.<br />
   Follow the connections. Understand the mechanisms. Keep what matters.</p>
 
-  <p><strong>5 podcasts</strong> &nbsp; · &nbsp; <strong>490 episode and resource entries</strong> &nbsp; · &nbsp; <strong>255 interconnected concepts</strong></p>
+  <p><strong>6 podcasts</strong> &nbsp; · &nbsp; <strong>533 episode and resource entries</strong> &nbsp; · &nbsp; <strong>260 interconnected concepts</strong></p>
 
   <p><a href="https://eleonore12.github.io/synapse/"><strong>Explore the live constellation →</strong></a></p>
 
@@ -52,7 +52,7 @@ The map is designed to invite curiosity, not prescribe a checklist.
 - **Longevity & biohacking:** mitochondria, heat and cold exposure, red and near-infrared light, hyperbaric oxygen, cellular pathways and emerging interventions.
 - **Environmental health:** PFAS, microplastics, endocrine disruptors, air quality and exposure reduction.
 
-## Five podcasts, one map
+## Six podcasts, one map
 
 Synapse brings together selected material from:
 
@@ -63,6 +63,9 @@ Synapse brings together selected material from:
 | [The Peter Attia Drive](https://peterattiamd.com/podcast/) | Healthspan, metabolic health and exercise |
 | [The Dr. Hyman Show](https://drhyman.com/) | Nutrition, metabolic and environmental health |
 | [Two Percent — Michael Easter](https://www.twopct.com/) | Behavior, movement and the role of everyday habits |
+| [Longevity Optimization with Kayla Barnes-Lentz](https://podcasts.apple.com/us/podcast/id1591130227) | Ovarian aging, pelvic health, immunity and longevity research |
+
+**What does an ovarian age test actually predict?** Start with [ovarian aging](https://eleonore12.github.io/synapse/#ovarian), follow the links to fertility and menopause, then compare how different shows interpret biomarkers. A second path leads from immune function to mast cells and the menstrual cycle.
 
 ## How to explore
 
@@ -75,7 +78,9 @@ Available in English and French. No account is required; your preferences and co
 
 ## Methodology & transparency
 
-The catalog contains 327 Huberman Lab entries, 12 FoundMyFitness entries, 47 from The Peter Attia Drive, 53 from The Dr. Hyman Show and 51 from Two Percent. Coverage varies by show. Counts refer to entries, including supplemental resources, and do not measure scientific consensus.
+The catalog contains 327 Huberman Lab entries, 12 FoundMyFitness entries, 47 from The Peter Attia Drive, 53 from The Dr. Hyman Show, 51 from Two Percent and 43 from Longevity Optimization. Coverage varies by show. Counts refer to entries, including supplemental resources, and do not measure scientific consensus.
+
+The Longevity Optimization collection covers all 43 public episodes listed for 2026 as of December 25, from January 1 through December 17. Both January 1 releases are included. Entries appear newest first, with direct Apple Podcasts links. Bilingual editorial notes draw on public titles and show descriptions. They do not rely on full audio review or listening figures.
 
 Synapse is an independent, AI-assisted editorial synthesis. Its catalog combines selected episode and resource entries, including some material from 2024–2026. It is not an exhaustive or independently verified popularity ranking, and inclusion does not imply endorsement. Connections are curated conceptual relationships, not necessarily causal or quantitatively validated relationships.
 
@@ -97,7 +102,7 @@ Open [localhost:8000](http://localhost:8000).
 | --- | --- |
 | `index.html`, `design.css`, `main.js` | Interface and interactive exploration |
 | `network.js` | Constellation layout and relationships |
-| `ideas.js`, `episodes.js`, `english.js`, `catalog.js` | Knowledge catalog and translations |
+| `ideas.js`, `episodes.js`, `english.js`, `catalog.js`, `kayla.js` | Knowledge catalog and translations |
 | `*.webp`, `icon.svg`, `sky.js` | Constellation artwork |
 | `assets/` | Product walkthrough |
 

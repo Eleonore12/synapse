@@ -215,7 +215,9 @@ function topBar(){
 const title=(color,small,text)=>'<div class="cap" style="--c:'+color+'"><i class="mini"></i>'+small+'</div><h1 tabindex="-1">'+esc(text)+'</h1>';
 const cList=(l)=>'<div class="chips">'+l.map(chip).join('')+'</div>';
 function more(items,label,limit=4){if(items.length<=limit)return items.join('');return items.slice(0,limit).join('')+'<button class="chip" style="margin-top:13px" data-do="more">'+label+' ('+(items.length-limit)+')</button><div hidden>'+items.slice(limit).join('')+'</div>'}
-function dive(t){if(t.extra)return "";if(topics5.some(r=>r[0]===t.id))return '<div class="take"><p>'+esc(t.take)+'</p></div>'
+function dive(t){
+ if(t.kaylaTopic)return '<p>'+esc(t.desc)+'</p><div class="take"><p>'+esc(t.take)+'</p></div>'
+ if(t.extra)return "";if(topics5.some(r=>r[0]===t.id))return '<div class="take"><p>'+esc(t.take)+'</p></div>'
  let base='<p>'+esc(t.desc)+'</p><div class="take"><b>'+(t.type===tr('Complément',"Supplement")?tr('Point de vigilance',"Caution"):tr('À retenir',"Key takeaway"))+'</b><p>'+esc(t.take)+'</p></div>';
  return (t.parent?'<p>'+esc(t.desc)+'</p>':'')+'<h3>'+(t.parent?tr('Regards croisés',"Two perspectives"):tr('Pour approfondir',"Go deeper"))+'</h3>'+t.insights.map(([q,a,n,time,pm],i)=>
  '<details class="point" '+(!i?'open':'')+'><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p><div class="refs"><button data-key="'+n+'">'+(time?esc(episodes[n].title):tr('Fiche de l’épisode',"Episode details"))+' ↗</button>'+
@@ -360,7 +362,7 @@ function measure(e){
  return (e.approx||e.pod==='found'||(e.pod==='attia'&&!e.yt)?'≈ ':'')+displayCount(e.n)+tr(' vues YouTube',' YouTube views')
 }
 function showNote(p){
- return {hub:tr('2021–2026 · 326 classés par vues YouTube','2021–2026 · 326 ranked by YouTube views'),
+ return {kayla:tr('2026 · 43 épisodes par date de publication','2026 · 43 episodes by release date'),hub:tr('2021–2026 · 326 classés par vues YouTube','2021–2026 · 326 ranked by YouTube views'),
  found:tr('2026 · Flux principal + bonus 2024–2026','2026 · Main feed + 2024–2026 bonuses'),
  attia:tr('2026 · 22 classés, 22 hors classement, 3 rediffusions incluses','2026 · 22 ranked, 22 unranked, including 3 reruns'),
  hyman:tr('2026 · 50 sur 72 vidéos avec vues disponibles','2026 · 50 of 72 videos with view counts'),
@@ -368,8 +370,8 @@ function showNote(p){
 }
 function updateShows(){
  let h=$('#shows'),s=shows[activeShow]
- h.innerHTML=(s?podDot(activeShow):'<span class="pdset">'+Object.keys(shows).map(podDot).join('')+'</span>')+'<span class="showName">'+(s?s.short:'5 podcasts')+'</span><span class="shortcode">'+(s?s.code:'5')+'</span><span aria-hidden="true">⌄</span>'
- h.setAttribute('aria-label',s?s.name+' · Podcasts':'5 podcasts')
+ h.innerHTML=(s?podDot(activeShow):'<span class="pdset">'+Object.keys(shows).map(podDot).join('')+'</span>')+'<span class="showName">'+(s?s.short:'6 podcasts')+'</span><span class="shortcode">'+(s?s.code:'6')+'</span><span aria-hidden="true">⌄</span>'
+ h.setAttribute('aria-label',s?s.name+' · Podcasts':'6 podcasts')
  if(s){
    let ids=s.topics.map(t=>t.id)
    targeted=new Set(chosen.length?ids.filter(k=>targeted.has(k)):ids)
@@ -384,7 +386,7 @@ function showPicker(close){
  let s=shows[p],on=activeShow===p
  return '<button class="podrow row" data-show="'+p+'" aria-pressed="'+on+'"><span class="podlogo" style="--pc:'+(s?s.color:'#ebf3ff')+'">'+(s?s.code:'✧')+'</span><span><b>'+(s?s.name:allLabel())+'</b><small>'+(s?s.host+' · '+(p==='hub'?'2021–26':'2026'):tr('Carte complète','Full map'))+'</small></span><strong>'+(s?s.keys.length:episodes.length-1)+'</strong><span class="radio">'+(on?'✓':'')+'</span></button>'
  }).join('')+'<div class="actions"><button class="primary" data-do="apply">'+tr('Voir la carte','View map')+'</button><button class="plain" data-do="listShow">'+tr('Voir les épisodes','View episodes')+' →</button></div></div>'
- modal.querySelector('.scroll').insertAdjacentHTML('beforeend','<h3>'+tr('Thèmes communs aux cinq podcasts','Across all five podcasts')+'</h3>'+cList(ideas.filter(t=>Object.keys(shows).every(p=>t.order.some(k=>episodes[k].pod===p)))))
+ modal.querySelector('.scroll').insertAdjacentHTML('beforeend','<h3>'+tr('Thèmes communs aux six podcasts','Across all six podcasts')+'</h3>'+cList(ideas.filter(t=>Object.keys(shows).every(p=>t.order.some(k=>episodes[k].pod===p)))))
  modal.querySelector('[aria-pressed=true]').focus({preventScroll:true})
 }
 function showEvent(b){
@@ -407,13 +409,13 @@ function showEvent(b){
 }
 function directoryTools(){
  let area=$('.filters')
- area.insertAdjacentHTML('beforeend','<div class="pickers"><select aria-label="Podcast" id="podsel"><option value="">'+allLabel()+'</option>'+Object.entries(shows).map(([p,s])=>'<option value="'+p+'" '+(showFilter===p?'selected':'')+'>'+s.name+' ('+s.keys.length+')</option>').join('')+'</select>'+(showFilter?'<select id="sortby" aria-label="'+tr('Trier','Sort')+'"><option value="rank">'+orderLabel(showFilter)+'</option><option value="date" '+(recent?'selected':'')+'>'+tr('Plus récents','Newest first')+'</option></select>':'<small>'+tr('Plus récents','Newest first')+'</small>')+'<button data-do="method" aria-label="'+tr('Méthode','Method')+'">'+icon('info',17)+'</button></div>')
+ area.insertAdjacentHTML('beforeend','<div class="pickers"><select aria-label="Podcast" id="podsel"><option value="">'+allLabel()+'</option>'+Object.entries(shows).map(([p,s])=>'<option value="'+p+'" '+(showFilter===p?'selected':'')+'>'+s.name+' ('+s.keys.length+')</option>').join('')+'</select>'+(showFilter&&showFilter!=='kayla'?'<select id="sortby" aria-label="'+tr('Trier','Sort')+'"><option value="rank">'+orderLabel(showFilter)+'</option><option value="date" '+(recent?'selected':'')+'>'+tr('Plus récents','Newest first')+'</option></select>':'<small>'+tr('Plus récents','Newest first')+'</small>')+'<button data-do="method" aria-label="'+tr('Méthode','Method')+'">'+icon('info',17)+'</button></div>')
  $('#podsel').onchange=e=>{showFilter=e.target.value;recent=false;results();$('#podsel').focus()}
  if($('#sortby'))$('#sortby').onchange=e=>{recent=e.target.value==='date';results();$('#sortby').focus()}
 }
 function sourceRow(n,time,sub){
  let e=episodes[n],s=shows[e.pod]
- return '<div class="source"><button class="row" data-key="'+n+'"><span class="rank" style="color:'+s.color+'">'+(sub&&showFilter?(e.place||'–'):s.code)+'</span><span><b>'+esc(e.title)+'</b><small>'+s.short+' · '+(sub?(showFilter?s.host+' · ':'')+fmt(n)+' · '+measure(e):e.pod==='hub'?esc(guest(e)):fmt(n))+'</small></span></button>'+(time?'<a class="time" rel="noopener noreferrer" target="_blank" href="'+yt(n,time)+'">'+icon('play',11)+shortTime(time)+'</a>':'')+'</div>'
+ return '<div class="source"><button class="row" data-key="'+n+'"><span class="rank" style="color:'+s.color+'">'+(sub&&showFilter&&e.pod!=='kayla'?(e.place||'–'):s.code)+'</span><span><b>'+esc(e.title)+'</b><small>'+s.short+' · '+(sub?(showFilter?s.host+' · ':'')+fmt(n)+' · '+measure(e):e.pod==='hub'?esc(guest(e)):fmt(n))+'</small></span></button>'+(time?'<a class="time" rel="noopener noreferrer" target="_blank" href="'+yt(n,time)+'">'+icon('play',11)+shortTime(time)+'</a>':'')+'</div>'
 }
 function mixSources(list){
  let pending=new Map(),rest=[]
@@ -454,7 +456,8 @@ function newPanel(k,t){
  '<p class="disclaimer">'+showNote(t.pod)+'. '+(t.pod==='attia'?tr('Certains formats nécessitent un abonnement. ','Some episodes require a subscription. '):'')+tr('Synthèse indépendante. Les titres originaux reflètent la formulation de l’émission.','Independent summary. Original titles reflect the show’s own wording.')+'</p></div>'
 }
 function methods(){
- return '<h3>'+tr('Extension Biohacking 2024–2026','Biohacking expansion 2024–2026')+'</h3><p>'+tr('Dix ressources hors classement ont été ajoutées à la sélection existante, dont des émissions avec accès premium et une publication audio de Two Percent. Les chapitres Huberman et FoundMyFitness vérifiés ouvrent les vidéos originales. Les autres liens ouvrent les pages officielles. Aucun rang de 2026 n’est modifié.','Ten unranked resources were added to the existing selection, including premium episodes and one Two Percent audio post. Verified Huberman and FoundMyFitness chapters open the original videos. Other links open official pages. Existing 2026 rankings are unchanged.')+'</p>'+'<h3>'+tr('Pourquoi le sommeil au centre ?','Why sleep at the center?')+'</h3><p>'+tr('Avant cette révision, le sommeil avait 23 liens directs et 39 épisodes dans les cinq podcasts. La lumière du matin en avait 14 et 12, tous chez Huberman. La nutrition comptait 44 épisodes et 16 liens. Le centre privilégie les ponts entre thèmes et émissions.','Before this update, sleep had 23 direct links and 39 episodes across all five shows. Morning light had 14 links and 12 episodes, all from Huberman. Nutrition had 44 episodes and 16 links. The center favors connections across topics and shows.')+'</p><p>'+tr('Les nouvelles fiches utilisent les chapitres disponibles, titres et résumés des 490 épisodes et ressources. Une mention peut être brève. Les liens sont éditoriaux et la visibilité ne mesure pas le niveau de preuve.','New entries use available chapters, titles and summaries across 490 episodes and resources. Mentions can be brief. Links are editorial and prominence does not measure evidence quality.')+'</p><h3>'+tr('Sélection 2026 · 17 décembre','2026 selection · December 17')+'</h3><p>'+tr('Les quatre nouvelles émissions couvrent principalement les publications du 1er janvier au 17 décembre 2026. Le rang est propre à chaque émission. Les compteurs publics sont relevés à des dates différentes, parfois arrondis. Ce ne sont pas les écoutes cumulées des applications audio.','The four additions primarily cover releases from January 1 to December 17, 2026. Each show has its own ranking. Public counts were collected at different times and may be rounded. They do not measure total audio plays.')+'</p>'+
+ return '<h3>'+ext('https://podcasts.apple.com/us/podcast/id1591130227',shows.kayla.name)+'</h3><p>'+tr('Au 25 décembre 2026, le flux public recense 43 épisodes du 1er janvier au 17 décembre. Les fiches bilingues reposent sur les titres et descriptifs publics. Tri par date, sans classement d’audience.','As of December 25, 2026, the public feed lists 43 episodes from January 1 to December 17. Bilingual notes draw on public titles and descriptions. Episodes appear by date, without popularity rankings.')+'</p>'+
+ '<h3>'+tr('Extension Biohacking 2024–2026','Biohacking expansion 2024–2026')+'</h3><p>'+tr('Dix ressources hors classement ont été ajoutées à la sélection existante, dont des émissions avec accès premium et une publication audio de Two Percent. Les chapitres Huberman et FoundMyFitness vérifiés ouvrent les vidéos originales. Les autres liens ouvrent les pages officielles. Aucun rang de 2026 n’est modifié.','Ten unranked resources were added to the existing selection, including premium episodes and one Two Percent audio post. Verified Huberman and FoundMyFitness chapters open the original videos. Other links open official pages. Existing 2026 rankings are unchanged.')+'</p>'+'<h3>'+tr('Pourquoi le sommeil au centre ?','Why sleep at the center?')+'</h3><p>'+tr('Le sommeil relie plusieurs émissions et thèmes, de la récupération à la concentration.','Sleep connects several shows and topics, from recovery to focus.')+'</p><p>'+tr('Les nouvelles fiches utilisent les chapitres disponibles, titres et résumés des 533 épisodes et ressources. Une mention peut être brève. Les liens sont éditoriaux et la visibilité ne mesure pas le niveau de preuve.','New entries use available chapters, titles and summaries across 533 episodes and resources. Mentions can be brief. Links are editorial and prominence does not measure evidence quality.')+'</p><h3>'+tr('Sélection 2026 · 17 décembre','2026 selection · December 17')+'</h3><p>'+tr('Les quatre nouvelles émissions couvrent principalement les publications du 1er janvier au 17 décembre 2026. Le rang est propre à chaque émission. Les compteurs publics sont relevés à des dates différentes, parfois arrondis. Ce ne sont pas les écoutes cumulées des applications audio.','The four additions primarily cover releases from January 1 to December 17, 2026. Each show has its own ranking. Public counts were collected at different times and may be rounded. They do not measure total audio plays.')+'</p>'+
  ['found','hyman','attia','easter'].map((p,i)=>'<p>'+podDot(p)+' '+ext(['https://podcasts.apple.com/us/podcast/foundmyfitness/id818198322','https://drhyman.com/','https://peterattiamd.com/podcast/archive/','https://www.twopct.com/'][i],shows[p].name)+'<br>'+[
  tr('Les 8 épisodes de 2026 du flux principal, classés selon les vues YouTube, plus des bonus 2024–2026 hors classement.','All 8 main-feed episodes from 2026 ranked by YouTube views, plus unranked bonuses from 2024–2026.'),
  tr('Les 50 vidéos les plus vues parmi 72 épisodes identifiés avec compteur YouTube. La date de mise en ligne peut différer de la sortie audio.','The 50 most viewed of 72 identified episodes with public YouTube counts. Upload and audio dates can differ.'),
@@ -471,7 +474,7 @@ function savePref(k,v){try{localStorage['atlas_'+k]=JSON.stringify(v)}catch{tell
 const objectives=[
  ['Concentration & mémoire','Focus & memory','vo2 mito cognitive focus work memory learn error visual workspace music sleep nsdr cafe dop medit plastic sun crea habit adhd eyes'],
  ['Sommeil','Sleep quality','sleep apnea sun clock night deep dream nap jetlag mel cafe alcohol hot heatbalance nsdr mind breath mg'],
- ['Longévité','Longevity','screening apob bone bp inflammation exposure biohack heatadapt hsp mitophagy pbm biomarkers exposure micro pfas endocrine bpa phthalates packaging waterfilter indoorair bioclock screen lipids life mito vo2 sleep sport walk zone force balance grip hot recovery food protein fiber immune oral science bonds'],
+ ['Longévité','Longevity','ovarian thymus screening apob bone bp inflammation exposure biohack heatadapt hsp mitophagy pbm biomarkers exposure micro pfas endocrine bpa phthalates packaging waterfilter indoorair bioclock screen lipids life mito vo2 sleep sport walk zone force balance grip hot recovery food protein fiber immune oral science bonds'],
  ['Force & muscle','Strength & muscle','anaerobic aerobic challenge sport force mass speed grip plan push calf mobility warmup recovery cold sleep food protein whey crea'],
  ['Gestion du stress','Stress management','hrv mind cort burn breath box sigh vagus medit nsdr journal thanks emotion mood bonds talk walk sleep hot'],
  ['Énergie & métabolisme','Energy & metabolism','carbs insulin calories aerobic anaerobic lactate processing oils glpone food sugar hunger fast gut gutbrain fiber eating mito thyroid cafe water protein sport walk interval zone sun clock sleep']
@@ -508,12 +511,12 @@ function translate(en){
  const label=(sel,fr,eng)=>{let el=$(sel),v=tr(fr,eng);el.setAttribute('aria-label',v);el.title=v}
  label('#map','Carte interactive','Interactive idea map');label('.brand','Synapse · Accueil','Synapse · Home')
  label('.search','Rechercher une idée','Search ideas');label('.saved','Favoris et pratiques','Favorites and practices')
- label('.info','Mode d’emploi et sources','Guide and sources');label('.directory','Explorer les 490 épisodes','Explore 490 episodes')
+ label('.info','Mode d’emploi et sources','Guide and sources');label('.directory','Explorer les 533 épisodes','Explore 533 episodes')
  label('#lang','Switch to English','Passer en français');label('#panel','Détails','Details');label('#modal','Explorer','Explore')
  label('[data-do="in"]','Zoomer','Zoom in');label('[data-do="out"]','Dézoomer','Zoom out');label('[data-do="reset"]','Recentrer','Recenter')
  $('.search span').textContent=tr('Rechercher','Search')
  $('.saved span').textContent=tr('Ma collection','My collection')
- $('.directory span').textContent=tr('490 épisodes','490 episodes')
+ $('.directory span').textContent=tr('533 épisodes','533 episodes')
  $('.directory small').textContent=ideas.length+tr(' idées',' ideas')
  $('.tour').lastChild.textContent=tr('Visite guidée','Guided tour')
  $('#lang').innerHTML='<b class="'+(!en?'on':'')+'">FR</b> / <b class="'+(en?'on':'')+'">EN</b>'
